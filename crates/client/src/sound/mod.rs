@@ -35,6 +35,15 @@ impl Audio {
     }
 }
 
+/// All that would go to the sound card for a picture, as text. The example `look` compares two versions of the game with it.
+#[allow(unused)]
+pub fn written(game: &mut crate::game::Game, shown: &Snapshot, camera: render::Camera, free: bool, fires: &[render::Fire]) -> String {
+    let me = game.me(shown);
+    let mut mix = game.sounds.mix(&game.scene.island, &game.weather, shown, me, camera, free);
+    mix.fire(shown, fires);
+    format!("{mix:?} {:?}", std::mem::take(&mut game.sounds.events.list))
+}
+
 /// Linear gains from data/audio.ron, before the user's own volume.
 #[derive(Clone, Copy, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
